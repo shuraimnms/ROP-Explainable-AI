@@ -1,0 +1,22 @@
+# Render Blueprint: backend inference API (Docker). Frontend goes to Vercel (see docs/DEPLOYMENT.md).
+services:
+  - type: web
+    name: rop-vision-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    # TensorFlow + EfficientNet-B3 needs ~1 GB RAM; the 512 MB free/starter tiers will run out of memory.
+    plan: standard
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ROP_ALLOWED_ORIGINS
+        sync: false   # set to your Vercel URL, e.g. https://rop-vision-ai.vercel.app
+      - key: ROP_ALLOW_UNTRAINED_DEMO
+        value: "true" # set to "false" once a trained checkpoint is mounted
+      - key: ROP_MODEL_PATH
+        value: models/rop_efficientnetb3.keras
+      - key: ROP_THRESHOLD
+        value: "0.5"
+      - key: LOG_LEVEL
+        value: INFO
