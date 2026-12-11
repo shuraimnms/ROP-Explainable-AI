@@ -26,3 +26,4 @@ datasets/
 # Clinical images: only synthetic samples are allowed
 samples/*
 !samples/synthetic/
+*.tsbuildinfo
