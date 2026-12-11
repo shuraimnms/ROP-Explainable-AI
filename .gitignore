@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# Node
+node_modules/
+dist/
+frontend/test-results/
+frontend/playwright-report/
+# Secrets
+.env
+.env.*
+!.env.example
+# Model weights and datasets are never committed
+*.h5
+*.keras
+*.ckpt
+*.pt
+backend/models/*
+!backend/models/README.md
+data/
+datasets/
+*.zip
+# Clinical images: only synthetic samples are allowed
+samples/*
+!samples/synthetic/
