@@ -27,8 +27,23 @@ https://doi.org/10.1038/s41597-024-03409-7 · metadata: https://github.com/JanaN
 
 Change the mapping with `--positive-codes` / `--negative-codes`. Record whatever mapping you use.
 
-Note: this sandbox could not reach Kaggle or Figshare, so the dataset was not downloaded and no
-model was trained in this repository.
+Note: the Claude cloud sandbox could not reach Kaggle or Figshare (Dec 2026), so the dataset was not
+downloaded there and no model was trained in this repository. Use the Kaggle notebook below instead.
+
+## Easiest: train on Kaggle's free GPU
+
+[`backend/training/kaggle_train.ipynb`](../backend/training/kaggle_train.ipynb) clones this repo, finds the
+attached dataset, trains with the patient-level split, evaluates on the held-out infants and zips the
+checkpoint + `splits.csv` + metrics for download.
+
+1. kaggle.com → Create → New Notebook → File → Import Notebook → pick `kaggle_train.ipynb`.
+2. Add Input → the Timkovič ROP dataset (accept its non-commercial terms).
+3. Settings → Accelerator **GPU T4**, Internet **On** → Run All (~45-90 min).
+4. Download `rop_model_output.zip` from the Output tab and unzip `rop_efficientnetb3.keras` into `backend/models/`
+   (or set `ROP_MODEL_PATH`). The API then reports `status: "trained"` instead of `untrained_demo`.
+
+The pipeline was smoke-tested end to end on 80 synthetic images named in the dataset's filename format
+(train → checkpoint → evaluate); those numbers are meaningless and are not reported.
 
 ## Rules followed by `training/`
 
