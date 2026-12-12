@@ -16,3 +16,10 @@ cd frontend && npm run dev &
 cd frontend && npx playwright install chromium   # once; or PW_CHANNEL=chrome to use installed Chrome
 PW_CHANNEL=chromium npm run e2e                     # writes screenshots to docs/screenshots/
 ```
+
+## Real-image check (optional, local only)
+
+```bash
+REAL_IMAGES_DIR=/path/to/real/fundus/images npx playwright test e2e/real-images.spec.ts --project=desktop
+```
+Use images you are licensed to use; never commit them.

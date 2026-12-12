@@ -26,6 +26,7 @@
 8. The fundus check is a heuristic (≥5.56 % near-black pixels). It rejects bright everyday photos but accepts any
    dark-bordered image, and might reject unusual crops of real fundus photos (disable with `ROP_ENFORCE_FUNDUS_CHECK=false`).
 9. No image-quality assessment (focus, exposure, field of view).
+9b. Non-square photos (e.g. 640×480 RetCam, 1600×1200) are resized straight to 300×300, which squashes the aspect ratio, as in the original pipeline. Training and inference use the same function so they stay consistent, but a letterbox/pad option may help and has not been evaluated.
 
 ## Engineering
 
